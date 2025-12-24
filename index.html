@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ImageOptimizer | Born Digital Startup</title>
+    <!-- Bootstrap CSS -->
+    <link href="./css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="./css/all.min.css">
+    <!-- Custom Styles -->
+<link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header-card">
+            <div class="row align-items-center">
+                <div class="col-md-9">
+                    <h1><i class="fas fa-compress-alt"></i> Basic Image Optimization</h1>
+                    <p class="lead mb-2">Optimize images for web usage with file size reduction without significant quality loss</p>
+                    <div>
+                        <span class="job-tag"><i class="fas fa-briefcase"></i> Born Digital - Startup</span>
+                    </div>
+                </div>
+                <div class="col-md-3 text-end">
+                    <div class="savings-display d-none d-md-block">
+                        <h3 id="total-savings">0%</h3>
+                        <p class="mb-0">Total Savings</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="row">
+            <!-- Left Column: Upload and Controls -->
+            <div class="col-lg-8">
+                <!-- Upload Area -->
+                <div class="upload-area" id="uploadArea">
+                    <div class="upload-icon">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                    </div>
+                    <h4>Drag & Drop Images Here</h4>
+                    <p class="text-muted">or click to browse files</p>
+                    <p class="text-muted small">Supports JPG, PNG, GIF, and WebP formats</p>
+                    <input type="file" id="fileInput" accept="image/*" multiple class="d-none">
+                    <button class="btn btn-primary mt-3" id="browseBtn">
+                        <i class="fas fa-folder-open"></i> Browse Files
+                    </button>
+                </div>
+                
+                <!-- Image Previews -->
+                <div class="row" id="imagePreviews"></div>
+            </div>
+            
+            <!-- Right Column: Controls and Results -->
+            <div class="col-lg-4">
+                <!-- Optimization Controls -->
+                <div class="optimize-controls">
+                    <h4><i class="fas fa-sliders-h"></i> Optimization Settings</h4>
+                    <p class="text-muted">Adjust settings to balance quality and file size</p>
+                    
+                    <div class="slider-container">
+                        <label class="form-label">Quality: <span id="qualityValue">85</span>%</label>
+                        <input type="range" class="form-range" min="10" max="100" value="85" id="qualitySlider">
+                        <div class="quality-indicator">
+                            <span>Smaller File</span>
+                            <span>Better Quality</span>
+                        </div>
+                    </div>
+                    
+                    <div class="slider-container">
+                        <label class="form-label">Resize: <span id="resizeValue">100</span>%</label>
+                        <input type="range" class="form-range" min="10" max="100" value="100" id="resizeSlider">
+                        <div class="quality-indicator">
+                            <span>Smaller Size</span>
+                            <span>Original Size</span>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Output Format</label>
+                        <select class="form-select" id="formatSelect">
+                            <option value="original">Keep Original Format</option>
+                            <option value="jpeg">JPEG</option>
+                            <option value="png">PNG</option>
+                            <option value="webp">WebP (Recommended)</option>
+                        </select>
+                    </div>
+                    
+                    <button class="btn-optimize" id="optimizeBtn">
+                        <i class="fas fa-bolt"></i> Optimize All Images
+                    </button>
+                    
+                    <div class="progress-bar-custom mt-4">
+                        <div class="progress-fill" id="optimizationProgress"></div>
+                    </div>
+                    <p class="text-center small mt-2" id="progressText">Ready to optimize</p>
+                </div>
+                
+                <!-- Results Summary -->
+                <div class="results-card">
+                    <h4><i class="fas fa-chart-line"></i> Optimization Results</h4>
+                    <p class="text-muted">See how much you've saved</p>
+                    
+                    <div class="file-info">
+                        <div class="d-flex justify-content-between">
+                            <span>Original Size:</span>
+                            <strong id="originalSize">0 KB</strong>
+                        </div>
+                        <div class="d-flex justify-content-between mt-2">
+                            <span>Optimized Size:</span>
+                            <strong id="optimizedSize">0 KB</strong>
+                        </div>
+                        <div class="d-flex justify-content-between mt-2">
+                            <span>Files Processed:</span>
+                            <strong id="filesProcessed">0</strong>
+                        </div>
+                    </div>
+                    
+                    <div class="savings-display mt-4">
+                        <h3 id="savingsPercent">0%</h3>
+                        <p class="mb-0">Size Reduction</p>
+                    </div>
+                    
+                    <button class="btn btn-outline-primary w-100 mt-4" id="downloadBtn" disabled>
+                        <i class="fas fa-download"></i> Download All Optimized Images
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Footer -->
+        <div class="footer">
+            <p>Basic Image Optimization Tool | Created for Born Digital <i class="fa-solid fa-heart"></i></p>
+            <p class="small">This tool uses client-side processing - your images are not uploaded to any server</p>
+        </div>
+    </div>
+    
+    <!-- Bootstrap JS -->
+    <script src="./js/bootstrap.bundle.min.js"></script>
+<script src="./js/main.js"></script>
+</body>
+</html>
